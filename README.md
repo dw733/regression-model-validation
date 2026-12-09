@@ -1,30 +1,37 @@
-# Diabetes Progression Prediction
+# Is a Small Improvement Worth Keeping?
 
-My mentor challenged me to start with linear regression and see if I could improve it. I used scikit-learn’s diabetes dataset, which has 442 records and 10 input features, to predict a disease progression score one year after baseline.
+My original regression experiment improved one held-out RMSE from 53.85 to 52.67 using polynomial features and Ridge. I wanted to check whether that modest gain survived different splits.
 
-[Open the notebook](./Linear_Regression_Baseline_Improvements.ipynb)
+The new experiment uses the same outer folds for every model, with alpha tuning inside each training fold. It compares a mean-prediction baseline, linear regression, Ridge and polynomial Ridge.
 
-## What I did
+**Open [experiment.html](experiment.html) locally** to filter the experiment ledger by repeat and model. The report works offline.
 
-I trained a linear regression baseline, then tried Ridge regression and Ridge with degree-2 polynomial features. I used five-fold cross-validation on the training data to pick the Ridge settings and saved 89 records for the final test. I kept scaling inside each scikit-learn pipeline so it learned from the training data in each fold.
+## What the new result says
 
-## Results
+Across three predefined seeds and five outer folds per seed, polynomial Ridge beats linear regression in **7 of 15 folds**. Mean pooled out-of-fold RMSE is **55.44** for polynomial Ridge and **55.06** for linear regression. The single-split improvement is not a stable overall advantage in this check. I would keep linear regression as the simpler benchmark default.
 
-| Model | Test RMSE |
-| --- | ---: |
-| Linear regression | 53.85 |
-| Ridge regression | 53.78 |
-| Polynomial Ridge | **52.67** |
+The ledger records each split hash, training/test count, chosen alpha, error and local fit time. The displayed 10th–90th percentile paired-gain range is descriptive variation, not a confidence interval.
 
-Polynomial Ridge lowered test RMSE by about **2.2%** compared with my baseline. That was a small improvement on one test split. The part I learned most from was setting up a fair comparison and checking that the improvement held on data the models hadn’t seen.
+## Reproduce the experiment
 
-## Run it yourself
-
-I ran this notebook with Python 3.12. Install the packages and open JupyterLab from the project folder.
+Use Python 3.12 in an activated virtual environment.
 
 ```bash
-python -m pip install jupyterlab numpy pandas matplotlib scikit-learn==1.8.0
-python -m jupyterlab
+python -m pip install -r requirements.txt
+python experiment.py
+python -m unittest -v
 ```
 
-Open `Linear_Regression_Baseline_Improvements.ipynb` and run all cells. The dataset comes with scikit-learn, so it loads automatically.
+The dataset is bundled with scikit-learn. No private data, API key or remote tracker is required.
+
+[Recorded results](results/experiment.json) · [Code](experiment.py) · [Original notebook](Linear_Regression_Baseline_Improvements.ipynb)
+
+## Data and evaluation boundaries
+
+The [scikit-learn diabetes dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html) has 442 observations and ten baseline predictors. The target is a quantitative progression score. RMSE and MAE are in target-score units, not percentages. This is an educational benchmark.
+
+Outer evaluation measures the tuned procedure. Inner three-fold validation chooses alpha. Scalers and polynomial transforms are fitted inside their pipelines. Each repeat produces one outer prediction per observation before pooled RMSE is calculated.
+
+Repeats reuse the same 442 educational records, and their training sets overlap. This supplies a stability check, not a fresh external dataset or clinical validation. The original 89-record holdout remains a separately labelled historical result.
+
+[Walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance.
