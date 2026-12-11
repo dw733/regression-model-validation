@@ -1,4 +1,6 @@
-# Is a Small Improvement Worth Keeping?
+# Regression Model Validation
+
+[![Project checks](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml)
 
 My original regression experiment improved one held-out RMSE from 53.85 to 52.67 using polynomial features and Ridge. I wanted to check whether that modest gain survived different splits.
 
@@ -35,3 +37,5 @@ Outer evaluation measures the tuned procedure. Inner three-fold validation choos
 Repeats reuse the same 442 educational records, and their training sets overlap. This supplies a stability check, not a fresh external dataset or clinical validation. The original 89-record holdout remains a separately labelled historical result.
 
 [Walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance.
+
+[Verification record](docs/VERIFICATION.md)
