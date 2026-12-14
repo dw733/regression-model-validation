@@ -1,6 +1,6 @@
 # Did That Improvement Survive Another Split?
 
-Mentor-guided learning project with assisted development. I’m continuing to review the implementation and apply what I’m learning about regression, cross-validation and model evaluation.
+Mentor-guided learning project developed with help from AI coding agents. I’m continuing to review the implementation and apply what I’m learning about regression, cross-validation and model evaluation.
 
 [![Project checks](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml)
 
