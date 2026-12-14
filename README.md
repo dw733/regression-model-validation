@@ -1,6 +1,8 @@
 # Did That Improvement Survive Another Split?
 
-Mentor-guided learning project developed with help from AI coding agents. I’m continuing to review the implementation and apply what I’m learning about regression, cross-validation and model evaluation.
+Mentor-guided learning project.
+
+AI assistance.
 
 [![Project checks](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml)
 
@@ -38,6 +40,6 @@ Outer evaluation measures the tuned procedure. Inner three-fold validation choos
 
 Repeats reuse the same 442 educational records, and their training sets overlap. This supplies a stability check, not a fresh external dataset or clinical validation. The original 89-record holdout remains a separately labelled historical result.
 
-[Walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance.
+[Walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
