@@ -1,5 +1,7 @@
 # Did That Improvement Survive Another Split?
 
+Mentor-guided learning project with assisted development. I’m continuing to review the implementation and apply what I’m learning about regression, cross-validation and model evaluation.
+
 [![Project checks](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml)
 
 My original regression experiment improved one held-out RMSE from 53.85 to 52.67 using polynomial features and Ridge. I wanted to check whether that modest gain survived different splits.
