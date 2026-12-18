@@ -1,8 +1,12 @@
-# Did That Improvement Survive Another Split?
+# Regression model validation
 
-Mentor-guided learning project.
+One split made polynomial Ridge look better. It won just **7 of 15** comparisons when I changed the split. The interactive report shows the errors, which penalties were selected and why the simpler model held up.
 
-I used AI assistance when I ran into problems or gaps in my knowledge.
+[Download the interactive demo](https://github.com/dw733/regression-model-validation/raw/refs/heads/main/explore.html) · Open the saved HTML file in a browser.
+
+![Regression model validation interactive preview](preview.png)
+
+Run `python diagnostics.py` after rebuilding the experiment to check each fold against the recorded results and regenerate [diagnostic data](diagnostics.json). Residuals use the first repeat to avoid plotting each observation three times.
 
 [![Project checks](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/regression-model-validation/actions/workflows/tests.yml)
 
@@ -43,3 +47,5 @@ Repeats reuse the same 442 educational records, and their training sets overlap.
 [Walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
+
+Mentor-guided project. AI assistance used for development and documentation.
