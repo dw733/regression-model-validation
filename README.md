@@ -2,7 +2,7 @@
 
 One split made polynomial Ridge look better. It won just **7 of 15** comparisons when I changed the split. The interactive report shows the errors, which penalties were selected and why the simpler model held up.
 
-[Download the interactive demo](https://github.com/dw733/regression-model-validation/raw/refs/heads/main/explore.html) · Open the saved HTML file in a browser.
+[**Compare models**](https://dw733.github.io/applied-data-science-portfolio/regression.html) · [Download HTML](https://github.com/dw733/regression-model-validation/raw/refs/heads/main/explore.html)
 
 ![Regression model validation interactive preview](preview.png)
 
